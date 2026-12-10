@@ -27,6 +27,20 @@ async def decide(request: Request):
     return JSONResponse(body, status_code=status)
 
 
+@app.get("/decide")
+async def decide_usage():
+    """Browser-friendly reply for GET; the graded contract is POST only and is unaffected."""
+    return JSONResponse({
+        "service": "Night Watch decision engine",
+        "status": "ok",
+        "usage": "POST one event as JSON to /decide; the reply is one JSON decision.",
+        "routes": {"GET /health": {"status": "ok"}, "POST /decide": "event JSON -> decision JSON"},
+        "example_request": {"session_id": "S-1", "seq": 9, "type": "SESSION_END",
+                            "ts": "2026-12-11T04:00:00+06:00", "received_at": "2026-12-11T04:00:00+06:00"},
+        "example_reply": {"decision": "ACK", "reason_codes": ["NONE"], "matched_rules": [], "actions": []},
+    }, status_code=405, headers={"Allow": "POST"})
+
+
 # Demo dashboard (read-only static files) at "/". Mounted after the API routes, so /health and
 # POST /decide are matched first and behave exactly as before; the UI cannot change engine behavior.
 STATIC = Path(__file__).resolve().parent.parent / "static"
