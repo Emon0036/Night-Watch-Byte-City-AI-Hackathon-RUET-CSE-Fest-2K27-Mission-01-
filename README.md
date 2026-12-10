@@ -7,7 +7,9 @@ A deterministic banking rule engine. It compiles the desk's English fraud rules 
 - `GET /health` → `200 {"status":"ok"}`
 - `POST /decide` → one JSON event in, one synchronous JSON response out. The response is the ACK, a money decision, or a `400`/`409`/`422` body of the form `{"error":"CODE"}`.
 
-The React dashboard in `frontend/` is a human-facing demo only. The API does not serve it and does not depend on it.
+The React dashboard in `frontend/` is a human-facing demo only. Its production build is committed in `backend/static/` and served read-only at `/` by the same service (mounted after the API routes, so `/health` and `/decide` are unaffected). It shows the API status and can replay a fixture. Rebuild with `cd frontend && npm run build -- --outDir ../backend/static --emptyOutDir`.
+
+Live: https://night-watch-byte-city-ai-hackathon-ruet.onrender.com (dashboard at `/`, API at `/health` and `/decide`).
 
 ## Architecture
 
