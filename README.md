@@ -65,6 +65,8 @@ python scripts/replay_night.py --base-url http://127.0.0.1:8000 --fixture spec/N
 python -m scripts.load_test --base-url http://127.0.0.1:8000                        # concurrent burst
 ```
 
+The replay script accepts several files at once (`--fixture night_a.json night_b.json ...`); a file may hold one night or a JSON list of nights, and each session gets a fresh id so files can be replayed repeatedly. It exits non-zero if any delivery differs from the fixture.
+
 Measured locally (10 Dec 2026): 106 tests pass; Night 0 replay 7/7; burst of 60 debits across 2 sessions with p99 about 0.5 s (limit 8 s).
 
 ### Dashboard (optional)
