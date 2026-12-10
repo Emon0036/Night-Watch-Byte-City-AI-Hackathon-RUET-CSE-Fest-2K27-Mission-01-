@@ -1,0 +1,21 @@
+.deps/
+.venv/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+.env
+spec/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+/Night_Watch_*.pdf
+/Night_Watch_*.json
+
+# Not published: internal agent notes, contest PDFs, deferred Docker setup
+MASTER_PROMPT.md
+PROJECT_HANDOFF.md
+START_CODEX.md
+Dockerfile
+*.pdf

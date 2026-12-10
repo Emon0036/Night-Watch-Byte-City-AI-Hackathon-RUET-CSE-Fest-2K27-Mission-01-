@@ -1,0 +1,10 @@
+# Night Watch — repository agent instructions
+
+These instructions apply to the whole repository. Read this file, `MASTER_PROMPT.md`, and `PROJECT_HANDOFF.md` before changing code. Treat the official contest materials as the source of truth. The master prompt is the implementation contract, and the handoff is the maintained record of actual progress.
+
+- Start from the first unfinished item in `PROJECT_HANDOFF.md`. If this is the first run, establish the project skeleton and verify the official source files. Do not rebuild completed modules or scan the entire repo unnecessarily; open only the relevant paths and tests named in the handoff. If its claims conflict with code/test evidence, verify and repair the handoff.
+- Build real working code, execute tests, and record results. Do not stop at plans or mock endpoints. Preserve other agents' changes and existing working interfaces. Never invent a test result, deployment URL, score, or organizer clarification.
+- Official contract first; frontend polish second. Never let the UI change grader behavior. Never hardcode practice answers, infer hidden tests, add unauthorized fraud heuristics, or use the expected response as an input to the engine.
+- After each completed or failed milestone, update `PROJECT_HANDOFF.md` with exact files, status, test commands and actual results, decisions, blockers, and the next atomic task. Update it before ending a turn, even if work is incomplete. Keep it concise and current.
+- Do not commit secrets, logs containing credentials, or API keys. No real financial systems are involved. All example data is synthetic. Do not commit/redeploy after the official submission lock. Do not submit, deploy to a paid service, or perform irreversible external actions without appropriate user authorization.
+- Before declaring ready, follow the acceptance gates and submission checklist in `MASTER_PROMPT.md`. Full marks and qualification cannot be guaranteed; report measured local/remote readiness and any unverified requirements.
